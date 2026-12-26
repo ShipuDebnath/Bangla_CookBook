@@ -5,7 +5,7 @@
 <script id="lsshim">(function(){function mk(){var m={};return{getItem:function(k){return Object.prototype.hasOwnProperty.call(m,k)?m[k]:null},setItem:function(k,v){m[k]=String(v)},removeItem:function(k){delete m[k]},clear:function(){m={}},key:function(i){return Object.keys(m)[i]||null},get length(){return Object.keys(m).length}}}["localStorage","sessionStorage"].forEach(function(n){var ok=false;try{var s=window[n];s.setItem("__t","1");s.removeItem("__t");ok=true}catch(e){}if(!ok){try{Object.defineProperty(window,n,{value:mk(),configurable:true,writable:true})}catch(e){}}})})();</script>
 <script id="skinboot">try{var p=JSON.parse(localStorage.getItem("bdck-read")||"{}");if(p.dv>=2&&p.skin)document.documentElement.dataset.skin=p.skin;if(p.dv>=2&&p.ac1){var d=document.documentElement.style;d.setProperty("--red",p.ac1);d.setProperty("--red2",p.ac2);}}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>বাংলার রান্নাঘর</title>
+<title>হেঁশেল</title>
 <meta name="claude:search" content="A Bengali-language cookbook app of Bangladeshi home cooking, with each dish in a full traditional version and quicker simple versions. People search recipes, switch versions, scale servings, follow a step-by-step cooking mode with timers, and read a spice-ratio guide for beginners. Warm turmeric, chili-red and leaf-green look with drawn dish illustrations. Also a recipe book, rannar boi, kitchen guide.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -210,6 +210,15 @@ html.qon .iglinks a{display:none}
 #rset .sgh{font-weight:700;font-size:15px;margin:2px 0 6px;color:var(--ink)}
 @media(max-width:700px){#rset .sgrp{padding:8px 12px 4px}}
 </style>
+<style>
+@media(max-width:700px){.sbox .sugg{min-width:0!important;left:0;right:auto!important;width:calc(100vw - 32px);max-width:none}}
+#ekb{display:block;margin:0 0 14px;padding:12px 16px;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);text-decoration:none;font-size:15px;line-height:1.5}#ekb[hidden]{display:none}#ekb b{display:block}#ekb span{color:var(--red)}
+.lbl{margin-top:12px;border:1px dashed var(--line);border-radius:14px;padding:2px 14px}.lbl summary{cursor:pointer;padding:10px 0;font-weight:600;font-size:15px}.lbl summary i{font-style:normal;color:var(--mute);font-weight:400}.lbl ul{list-style:none;margin:0 0 10px;padding:0}.lbl li{padding:7px 0;border-top:1px solid var(--line);font-size:14.5px;line-height:1.5}.lbl li b{display:block}.lbl li span{color:var(--mute)}
+.satn{margin:8px 0 0;font-size:14px;line-height:1.55;color:var(--mute)}#satSeg{width:100%}#satSeg button{flex:1;min-height:42px}
+.card .pic .sat,.rsat{background:var(--card);border:1px solid var(--line);border-radius:999px;font-size:13px;line-height:1}.card .pic .sat{position:absolute;right:8px;top:8px;padding:5px 7px;z-index:2}.rsat{display:inline-block;padding:7px 12px;margin:2px 0 10px;color:var(--ink)}
+.logo .lsat{font:600 12px/1 'Hind Siliguri',sans-serif;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px 9px;margin-left:8px;vertical-align:middle;color:var(--ink)}@media(max-width:420px){.logo .lsat{padding:5px 7px;margin-left:5px}.logo .lsat b{display:none}}
+</style>
+<script>(function(){var s='';try{s=localStorage.getItem('bdck-satt')}catch(e){}var l=document.createElement('link');l.rel='preload';l.as='script';l.href=(s==='1'?'core-s':'core')+'.min.js';document.head.appendChild(l)})()</script>
 </head>
 <body>
 <style>
@@ -223,7 +232,7 @@ html.qon .iglinks a{display:none}
 </style>
 <header class="top"><div class="wrap">
   <button class="burger" id="burger" aria-label="মেনু: সব বিভাগ ও টুলস"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-  <a class="logo" href="#home">বাংলার <b>রান্নাঘর</b></a>
+  <a class="logo" href="#home">হেঁ<b>শেল</b></a>
   <nav class="nav">
     <a href="#home" data-n="home">রেসিপি</a>
     <a href="#toc" data-n="toc">সূচিপত্র</a>
@@ -256,7 +265,7 @@ html.qon .iglinks a{display:none}
 <section class="hero mini" id="heroSec"><div class="wrap">
   <div>
     <h1 class="sr">দেশি রান্না, ধাপে ধাপে</h1>
-    <div class="qrow"><label class="sbox"><input id="q" type="search" placeholder="রেসিপি খুঁজুন…" autocomplete="off" aria-label="রেসিপি খুঁজুন"><span>খুঁজুন</span></label>
+    <div class="qrow"><label class="sbox"><input id="q" type="search" placeholder="রেসিপি বা নম্বর খুঁজুন…" autocomplete="off" aria-label="রেসিপি খুঁজুন"><span>খুঁজুন</span></label>
     <button class="qb" id="fBtn" aria-label="ফিল্টার" title="ফিল্টার"><svg viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></svg></button></div>
     <div class="hxmini" id="hxMini"></div>
     <div class="hcats" id="hcats" role="tablist" aria-label="ক্যাটাগরি"></div>
@@ -495,7 +504,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--mute);fo
 </nav>
 <div class="scrim" id="scrim"></div>
 <aside class="drawer" id="drawer" aria-label="মেনু">
-  <div class="dhd"><b>বাংলার <i>রান্নাঘর</i></b><button class="xbtn" id="dClose" aria-label="বন্ধ">✕</button></div>
+  <div class="dhd"><b>হেঁ<i>শেল</i></b><button class="xbtn" id="dClose" aria-label="বন্ধ">✕</button></div>
   <label class="dsrch"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="dq" type="search" placeholder="রেসিপি খুঁজুন…" autocomplete="off"></label>
   <div class="dbody" id="dbody"></div>
 </aside>
@@ -534,6 +543,9 @@ details.hg dl{margin:0 0 10px}details.hg dt{font-weight:700;margin-top:10px;colo
 </div></div>
 <div class="ovl" id="rset" role="dialog" aria-modal="true" aria-label="সেটিং"><div class="ovlbox">
   <div class="ovlh"><b>সেটিং</b><button class="xbtn" id="rsetX" aria-label="বন্ধ">✕</button></div>
+  <section class="sgrp" id="satGrp"><div class="sgh">🪷 রান্নার সংস্করণ</div>
+  <div class="srow col"><div class="seg" id="satSeg"><button data-sat="0">সাধারণ</button><button data-sat="1">সাত্ত্বিক</button></div><p class="satn" id="satN"></p></div>
+  </section>
   <section class="sgrp"><div class="sgh">🎨 চেহারা<button class="sgr" data-reset="look">↺ ডিফল্ট</button></div>
   <div class="sl">থিম</div>
   <div class="thms" id="thms"></div>
@@ -563,7 +575,7 @@ details.hg dl{margin:0 0 10px}details.hg dt{font-weight:700;margin-top:10px;colo
   <p class="shint">রেসিপির পাতায় ডানে-বাঁয়ে সোয়াইপ করুন, বা কিবোর্ডের ← → চাপুন: আগের/পরের রেসিপি। টাইমারের ঘণ্টা শব্দ বন্ধ থাকলেও বাজবে। সেটিং এই ব্রাউজারে মনে থাকে।</p>
 </div></div>
 <div class="toast" id="toast"></div>
-<footer><div class="wrap">বাংলার রান্নাঘর · ঘরোয়া রান্নার সংকলন। মাপগুলো গড় ঘরোয়া হিসাব; আপনার চুলা, হাঁড়ি আর স্বাদ অনুযায়ী অল্প বাড়িয়ে-কমিয়ে নিন। ছবিগুলো আঁকা ইলাস্ট্রেশন।</div></footer>
+<footer><div class="wrap">হেঁশেল · বাংলার ঘরোয়া রান্নার সংকলন। মাপগুলো গড় ঘরোয়া হিসাব; আপনার চুলা, হাঁড়ি আর স্বাদ অনুযায়ী অল্প বাড়িয়ে-কমিয়ে নিন। ছবিগুলো আঁকা ইলাস্ট্রেশন।</div></footer>
 <style id="skins">
 /* ===== থিম (How Active Satellites Work deck থেকে) + কিন্ডল-ধাঁচের পড়া ===== */
 html[data-skin]{--dk:#BAC3D0;--lt:#FFFFFF;--raise:9px 9px 20px var(--dk),-9px -9px 20px var(--lt);--raise-s:4px 4px 10px var(--dk),-4px -4px 10px var(--lt);--inset:inset 4px 4px 9px var(--dk),inset -4px -4px 9px var(--lt);--inset-s:inset 2px 2px 5px var(--dk),inset -2px -2px 5px var(--lt);--bd:0 solid transparent;--rad:22px;--blur:none;--tint-tip:var(--card);--tint-err:var(--card);--tint-buy:var(--card);--tint-grain:var(--card)}
@@ -1075,6 +1087,10 @@ body:not(.canback) .tabbar .tb-back{opacity:.3;pointer-events:none}
 .hkrow .acard .ab{padding:8px 12px 10px}
 .hkrow .acard h3{font-size:16px;margin:0}
 .hkrow .acard .cap{font-size:13.5px;line-height:1.45;min-height:2.9em;margin:4px 0 6px}
+.hkpic{aspect-ratio:320/200;overflow:hidden;background:var(--soft)}.hkpic svg{width:100%;height:100%;display:block}
+.gtile.hkt{padding:0 0 10px;overflow:hidden}.gtile.hkt b{padding:6px 12px 0}.gtile.hkt small{padding:0 12px}
+.ghead.hkh{display:block}.ghead.hkh .hkpic{aspect-ratio:320/200;border-radius:18px;margin-bottom:12px;border:1px solid var(--line)}
+@media(min-width:700px){.ghead.hkh{display:flex;align-items:center}.ghead.hkh .hkpic{flex:0 0 340px;margin:0}}
 .gtile.glink{margin-top:12px;min-height:0;flex-direction:row;align-items:center;gap:10px}
 .gtile.glink small{margin:0 0 0 auto;white-space:nowrap}
 /* ---------- রেসিপির বাড়তি তথ্য: খোলা-বন্ধ ---------- */
@@ -1314,6 +1330,5 @@ img.art:not([src]),img.sti:not([src]){content:url("data:image/svg+xml,%3Csvg xml
 .pc .pp img.art{height:92%;width:auto;aspect-ratio:32/23}
 html.weak .steam,html.weak .steam .stm{animation:none!important}html.weak *{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 </style>
-<script>window.RECIPES_URL="recipes.min.js"</script>
-<script src="core.min.js"></script></body>
+<script>!function(){var t=window,e=document,n=e.documentElement,r="",c=!!e.getElementById("d-cs"),o={},i=c?t.inflateR:0;try{r=localStorage.getItem("bdck-satt")||""}catch(t){}if(!r){var a=/bdsatt=(\d)/.exec(String(t.name||""));a&&(r=a[1])}c&&[].slice.call(e.querySelectorAll('script[id^="d-"]')).forEach(function(t){o[t.id.slice(2)]=t.textContent,t.remove()});var s,l=e.body.innerHTML.replace(/<script[\s\S]*?<\/script>/g,""),u=function(t){return[].map.call(t.attributes,function(t){return[t.name,t.value]})},f=u(n),d=u(e.body),h=[].slice.call(e.head.childNodes),m=e.title,p=[],v=0;function E(t,n){var r=e.createElement("script");r.type="text/plain",r.id=t,r.textContent=n,e.body.appendChild(r)}function y(t){var n=e.createElement("script");n.textContent=t,e.body.appendChild(n),n.remove()}function b(t){var e=t.indexOf("\n"),n=t.slice(0,e).split(","),r=[],c=e+1;return n.forEach(function(e){r.push(t.substr(c,+e)),c+=+e}),r}function _(){var n,a,s,l=t.SATT="1"===r;if(l&&(a=function(t){return e.querySelector(t)},(s=a("#halSeg"))&&(s=s.closest(".srow"))&&(n=s.closest(".sgrp"),s.remove(),n&&(n=n.querySelector(".sgh"))&&[].forEach.call(n.childNodes,function(t){3===t.nodeType&&t.data.trim()&&(t.data=t.data.replace(/🕌?\s*খাদ্যাভ্যাস ও অ্যালার্জি/,"🌾 অ্যালার্জি"))})),(n=a("h1.sr"))&&(n.textContent="সাত্ত্বিক নিরামিষ রান্না, ধাপে ধাপে"),(n=a(".logo"))&&n.insertAdjacentHTML("beforeend",'<span class="lsat">🪷 সাত্ত্বিক</span>')),!c){t.RECIPES_URL=l?"recipes-s.min.js":"recipes.min.js";var u=e.createElement("script");return u.src=l?"core-s.min.js":"core.min.js",u.onerror=function(){l&&(r="0",g())},void e.body.appendChild(u)}if(E("rz",l?o.rzs:o.rz),l){for(var f=o.tho.split("|").map(function(t){return t.split(",")}),d={},h={},m=0;null!=o["th"+m];m++)b(o["th"+m]).forEach(function(t,e){d[f[0][64*m+e]]=t});b(o.shx).forEach(function(t,e){h[f[2][e]]=t});for(var p=0;64*p<f[1].length;p++){var _=f[1].slice(64*p,64*p+64).map(function(t){return h[t]||d[t]||""});E("th"+p,_.map(function(t){return t.length}).join(",")+"\n"+_.join(""))}if(!t.__cs){for(var x=atob(o.cs),C=new Uint8Array(x.length),T=0;T<x.length;T++)C[T]=x.charCodeAt(T);t.__cs=new TextDecoder("utf-8").decode(i(C))}y(t.__cs)}else{for(var S=0;null!=o["th"+S];S++)E("th"+S,o["th"+S]);v&&y(t.__cm)}}function g(){var r=e.getElementById("cm");r&&(t.__cm=r.textContent),v++,p.splice(0).forEach(function(t){t[0].removeEventListener(t[1],t[2],t[3])}),Object.keys(t).forEach(function(e){if(s.indexOf(e)<0&&!/^(__c[ms]$|__frame|claude)/i.test(e)){try{delete t[e]}catch(t){}if(e in t)try{t[e]=void 0}catch(t){}}}),[].slice.call(e.head.childNodes).forEach(function(t){h.indexOf(t)<0&&t.remove()}),[[n,f],[e.body,d]].forEach(function(t){u(t[0]).forEach(function(e){t[0].removeAttribute(e[0])}),t[1].forEach(function(e){t[0].setAttribute(e[0],e[1])})}),e.body.innerHTML=l,e.title=m,t.scrollTo(0,0),t.__re=1,t.TH=t.SH=function(){};var c=e.getElementById("listCount");c&&(c.textContent="খুলছে…"),_()}[t,e,n,e.body].forEach(function(t){var e=t.addEventListener;t.addEventListener=function(n,r,c){return p.push([t,n,r,c]),e.call(t,n,r,c)}}),t.__bdk=function(e){var n=v,r=function(t){return"function"!=typeof t?t:function(){if(n===v)return t.apply(this,arguments)}};e(function(t,e,n){return setTimeout(r(t),e,n)},function(t,e){var r=setInterval(function(){n===v?t():clearInterval(r)},e);return r},function(t){return requestAnimationFrame(r(t))},t.addEventListener)},t.sattGo=function(t){r=t?"1":"0",g()},t.SATT=!1,s=Object.keys(t),_()}();</script></body>
 </html>
