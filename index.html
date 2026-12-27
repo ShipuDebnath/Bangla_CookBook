@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <script id="lsshim">(function(){function mk(){var m={};return{getItem:function(k){return Object.prototype.hasOwnProperty.call(m,k)?m[k]:null},setItem:function(k,v){m[k]=String(v)},removeItem:function(k){delete m[k]},clear:function(){m={}},key:function(i){return Object.keys(m)[i]||null},get length(){return Object.keys(m).length}}}["localStorage","sessionStorage"].forEach(function(n){var ok=false;try{var s=window[n];s.setItem("__t","1");s.removeItem("__t");ok=true}catch(e){}if(!ok){try{Object.defineProperty(window,n,{value:mk(),configurable:true,writable:true})}catch(e){}}})})();</script>
-<script id="skinboot">try{var p=JSON.parse(localStorage.getItem("bdck-read")||"{}");if(p.dv>=2&&p.skin)document.documentElement.dataset.skin=p.skin;if(p.dv>=2&&p.ac1){var d=document.documentElement.style;d.setProperty("--red",p.ac1);d.setProperty("--red2",p.ac2);}}catch(e){}</script>
+<script id="skinboot">document.documentElement.classList.add("boot");try{var p=JSON.parse(localStorage.getItem("bdck-read")||"{}");if(p.dv>=2&&p.skin)document.documentElement.dataset.skin=p.skin;if(p.dv>=2&&p.ac1){var d=document.documentElement.style;d.setProperty("--red",p.ac1);d.setProperty("--red2",p.ac2);}}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>হেঁশেল</title>
 <meta name="claude:search" content="A Bengali-language cookbook app of Bangladeshi home cooking, with each dish in a full traditional version and quicker simple versions. People search recipes, switch versions, scale servings, follow a step-by-step cooking mode with timers, and read a spice-ratio guide for beginners. Warm turmeric, chili-red and leaf-green look with drawn dish illustrations. Also a recipe book, rannar boi, kitchen guide.">
@@ -54,7 +54,7 @@ html{scroll-padding-top:72px}
 .scbox{margin:10px 0 2px}
 .scbox summary{list-style:none;display:inline-flex;align-items:center;gap:8px;cursor:pointer;padding:3px 12px 3px 10px;border-radius:999px;background:var(--sc-bg)}.scbox summary::-webkit-details-marker{display:none}
 .sct{color:var(--sc-tx);font-size:13px}.sct b{font-size:17px;font-variant-numeric:tabular-nums}.sct small{opacity:.65;font-size:11.5px;margin-left:1px}
-.scl{font-size:12.5px;color:var(--sc-tx);opacity:.75}.scbox[open] .scl{opacity:.5}
+.scl{font-size:12.5px;color:var(--sc-tx);opacity:.95}.scbox[open] .scl{opacity:.5}
 .scin{margin-top:8px;padding:8px 12px 6px;border-radius:12px;background:light-dark(#faf8ff,#221f2c);border:1px solid light-dark(#ece7f7,#38324a);max-width:460px}
 .scbars{display:grid;gap:3px}
 .scr{display:grid;grid-template-columns:96px 1fr 44px;align-items:center;gap:8px;font-size:12.5px;min-height:22px}
@@ -131,7 +131,7 @@ html[data-skin] #grid.listv .card h3{font-size:16px}
 #hcats button small{color:var(--mute);font-size:10.5px;margin-left:4px}
 .card .meta .tmn{white-space:nowrap}
 @media(max-width:600px){.card .meta{gap:4px;flex-wrap:wrap}.card .meta .tmn,.card .meta .scb1{font-size:11.5px;padding:1px 6px}}
-.acts{flex-wrap:nowrap!important;gap:6px!important}
+.acts{flex-wrap:wrap!important;gap:6px!important}
 .acts .btn{flex:1 1 auto;padding:8px 10px!important;font-size:14px!important;min-height:40px;white-space:nowrap}
 .tm.tw{background:color-mix(in srgb,var(--tur) 14%,var(--card))!important;color:color-mix(in srgb,var(--tur) 60%,var(--ink))!important}
 html.vtv #home .bar .chips.fr .fvt{display:none}
@@ -161,9 +161,9 @@ html.qon .iglinks a{display:none}
 .acts .scbtn{flex:1.25 1 0;min-width:0;margin:0;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:4px 10px;border:0;border-radius:999px;background:var(--sc-bg);cursor:pointer;font:inherit;white-space:nowrap}
 .acts .scbtn.on{box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--sc-tx) 35%,transparent)}
 .acts .scbtn .sct,.acts .scbtn .scl{flex:none}.acts .scbtn .sct b{font-size:16px}.acts .scbtn .scl{font-size:12px}
-.acts #favBtn,.acts #shareBtn{flex:1 1 0;min-width:0}
+.acts #favBtn,.acts #shareBtn{flex:1 1 auto;min-width:0;padding:8px!important}
 .scpanel{margin-top:10px;max-width:none}
-@media(max-width:430px){.acts .scbtn .sct small{display:none}}
+@media(max-width:430px){.acts .scbtn .sct small{display:none}.acts .scbtn{flex:1.2 1 auto;padding:4px 8px}}
 .cookmini{font:600 12.5px 'Hind Siliguri',Inter,sans-serif;border:1px solid var(--line);background:none;color:var(--mute);border-radius:999px;padding:3px 11px;min-height:28px;cursor:pointer;white-space:nowrap}
 .cookmini:hover{color:var(--red);border-color:color-mix(in srgb,var(--red) 40%,var(--line))}
 #rv .rhead>.wrap{padding-bottom:10px}#rv .rhead+.wrap>.story:first-child{margin-top:4px}
@@ -218,9 +218,16 @@ html.qon .iglinks a{display:none}
 .card .pic .sat,.rsat{background:var(--card);border:1px solid var(--line);border-radius:999px;font-size:13px;line-height:1}.card .pic .sat{position:absolute;right:8px;top:8px;padding:5px 7px;z-index:2}.rsat{display:inline-block;padding:7px 12px;margin:2px 0 10px;color:var(--ink)}
 .logo .lsat{font:600 12px/1 'Hind Siliguri',sans-serif;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px 9px;margin-left:8px;vertical-align:middle;color:var(--ink)}@media(max-width:420px){.logo .lsat{padding:5px 7px;margin-left:5px}.logo .lsat b{display:none}}
 </style>
+<style>html.en .steps li::before{content:counter(s,decimal)}html.en .lgx{display:none}.lgx{font-weight:500;opacity:.8;font-size:.86em;margin-left:6px}</style>
 <script>(function(){var s='';try{s=localStorage.getItem('bdck-satt')}catch(e){}var l=document.createElement('link');l.rel='preload';l.as='script';l.href=(s==='1'?'core-s':'core')+'.min.js';document.head.appendChild(l)})()</script>
 </head>
 <body>
+<style>
+/* সব সাজানো শেষ হলে তবেই দেখায়, তাই পাতা লাফায় না; কোনো কারণে আটকে গেলে ৬ সেকেন্ডে এমনিই দেখাবে */
+@keyframes btv{to{visibility:visible}}@keyframes btr{to{transform:rotate(1turn)}}
+html.boot body>*:not(.top){visibility:hidden;animation:btv 0s 6s forwards}
+html.boot body::after{content:"";position:fixed;left:50%;top:42%;width:34px;height:34px;margin:-17px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--red);animation:btr .8s linear infinite}
+</style>
 <style>
 .top{position:sticky;top:0;z-index:20;background:var(--red);color:#fff}
 .top .wrap{display:flex;align-items:center;gap:10px;min-height:58px}
@@ -233,7 +240,7 @@ html.qon .iglinks a{display:none}
 <header class="top"><div class="wrap">
   <button class="burger" id="burger" aria-label="মেনু: সব বিভাগ ও টুলস"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   <a class="logo" href="#home">হেঁ<b>শেল</b></a>
-  <nav class="nav">
+  <nav class="nav" aria-label="ওপরের মেনু">
     <a href="#home" data-n="home">রেসিপি</a>
     <a href="#toc" data-n="toc">সূচিপত্র</a>
     <a href="#guide" data-n="guide">মসলা গাইড</a>
@@ -302,7 +309,7 @@ html.qon .iglinks a{display:none}
 .secH{display:flex;align-items:baseline;gap:10px;padding-top:24px}
 .secH h2{font-size:26px}.secH span{color:var(--mute);font-size:15px}
 </style>
-<main id="home">
+<main id="home" tabindex="-1" aria-label="রেসিপির তালিকা">
   <div class="bar"><div class="wrap chips" id="cats"></div><div class="wrap chips fr" id="filt"></div><div class="wrap chips fr" id="regs" style="display:none"></div></div>
   <div class="wrap">
     <div class="spanel" id="spanel" style="display:none"></div>
@@ -326,7 +333,7 @@ html.qon .iglinks a{display:none}
 .btn{border:0;border-radius:12px;padding:10px 18px;min-height:44px;font-weight:700;background:var(--red);color:#fff}
 .btn.alt{background:var(--card);color:var(--ink);border:1.5px solid var(--line)}
 .btn.alt.on{border-color:var(--red);color:var(--red2)}
-@media(max-width:760px){.rhead .wrap{grid-template-columns:1fr}.rhead .pic{max-width:300px;margin:0 auto}}
+@media(max-width:760px){.rhead .wrap{grid-template-columns:minmax(0,1fr)}.rhead .pic{max-width:300px;margin:0 auto}}
 .vtabs{display:flex;gap:8px;overflow-x:auto;padding:16px 0 4px;scrollbar-width:none}
 .vtabs button{flex:none;text-align:left;border:2px solid var(--line);background:var(--card);border-radius:14px;padding:8px 14px;min-height:44px;line-height:1.3}
 .vtabs button b{display:block;font-size:16px}.vtabs button small{color:var(--mute);font-size:13px}
@@ -388,7 +395,7 @@ html.qon .iglinks a{display:none}
 .meta .sc{background:light-dark(#eef4ff,#18202e);color:light-dark(#1f4fa8,#9fc0ff)}
 .sb{padding:7px 0;border-bottom:1px dashed var(--line);font-size:15.5px}.sb.ok b{color:var(--leaf)}.sb.no b{color:var(--red2)}
 </style>
-<article class="rv" id="rv"></article>
+<article class="rv" id="rv" role="main"></article>
 <style>
 .gv{display:none;padding-bottom:50px}
 .gv .lead{background:var(--leaf);color:#fff;padding:26px 0}
@@ -420,7 +427,7 @@ table.t a{color:var(--red2)}
 #g-bad td:nth-child(2){color:var(--red2);font-weight:600}#g-subs td:nth-child(2){color:var(--leaf);font-weight:600}
 @media(max-width:600px){.tbl thead{display:none}.tbl tr{display:grid;padding:10px 14px;border-bottom:1px solid var(--line)}table.tbl td{border:0;padding:2px 0}.tbl td:empty{display:none}.tbl td::before{content:attr(data-l) ': ';font-weight:700;color:var(--mute);font-size:13.5px}.tbl td:first-child{font-weight:700;font-size:16px}.tbl td:first-child::before{content:none}}
 </style>
-<section class="gv" id="gv"></section>
+<section role="main" class="gv" id="gv"></section>
 <style>
 .bp{display:none;padding-bottom:50px}
 .bp .lead{background:var(--tur);color:#2a1a12;padding:24px 0}
@@ -439,7 +446,7 @@ table.t a{color:var(--red2)}
 .stn{border-left:4px solid var(--tur);padding:6px 0 6px 14px;margin:12px 0}
 .stn h4{margin:0;font-size:17px}.stn p{margin:4px 0 0;font-size:15.5px}.stn ol{margin:4px 0 0;padding-left:20px;font-size:15.5px}
 </style>
-<section class="bp" id="bp"></section>
+<section role="main" class="bp" id="bp"></section>
 <style>
 .cook{position:fixed;inset:0;z-index:50;background:#1b120e;color:#fff;display:none;flex-direction:column}
 .cook.on{display:flex}
@@ -495,7 +502,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--mute);fo
 .today{margin-top:12px;background:rgba(0,0,0,.18);border-radius:14px;padding:12px 14px;display:none}
 .today b{font-size:22px;color:var(--tur);display:block}.today a{color:#fff;font-weight:700}
 </style>
-<nav class="tabbar" id="tabbar">
+<nav class="tabbar" id="tabbar" aria-label="নিচের মেনু">
   <a href="#back" id="hback" role="button" class="tb-back" aria-label="পেছনে যান"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>পেছনে</a>
   <a href="#bazar" data-n="bazar"><svg viewBox="0 0 24 24"><path d="M3 5h2l2 11h11l2-8H7"/><circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/></svg>বাজার</a>
   <a href="#home" data-n="home" class="tb-home"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9H4z"/><path d="M9 20v-6h6v6"/></svg>হোম</a>
@@ -527,22 +534,26 @@ details.hg summary{font-weight:700;font-size:19px;padding:10px 0;cursor:pointer;
 details.hg dl{margin:0 0 10px}details.hg dt{font-weight:700;margin-top:10px;color:var(--red2)}details.hg dd{margin:2px 0 0}
 .guide-hub{display:inline-flex;margin-top:12px;background:#fff;color:var(--leaf);border-radius:12px;padding:8px 16px;font-weight:700;text-decoration:none;min-height:44px;align-items:center}
 </style>
-<section class="hk" id="hk"></section>
-<section class="ff" id="ff"></section>
-<section class="ff" id="ig"></section>
-<section class="bz" id="bz"></section>
-<section class="pl" id="pl" style="display:none"></section>
-<section class="pl frz" id="fz" style="display:none"></section>
+<section role="main" class="hk" id="hk"></section>
+<section role="main" class="ff" id="ff"></section>
+<section role="main" class="ff" id="ig"></section>
+<section role="main" class="bz" id="bz"></section>
+<section role="main" class="pl" id="pl" style="display:none"></section>
+<section role="main" class="pl frz" id="fz" style="display:none"></section>
 <div class="gpop" id="gpop" role="status"></div>
 <div class="ghw" id="ghw" role="dialog" aria-label="ঘনত্বের টিপস" style="display:none"><div class="ghh"><b></b><button class="ghx" aria-label="বন্ধ করুন">×</button></div><div class="ghb"></div><span class="ghe" data-d="n"></span><span class="ghe" data-d="s"></span><span class="ghe" data-d="e"></span><span class="ghe" data-d="w"></span><span class="ghe" data-d="ne"></span><span class="ghe" data-d="nw"></span><span class="ghe" data-d="sw"></span><span class="ghe ghr" data-d="se" aria-hidden="true"></span></div>
 <div class="cook" id="cook" role="dialog" aria-modal="true" aria-label="রান্না মোড"></div>
 <div class="timerbar" id="timers"></div>
-<section class="toc" id="toc"></section>
+<section role="main" class="toc" id="toc"></section>
 <div class="sheet" id="moreSheet" role="dialog" aria-label="আরও"><div class="sbx">
   <a href="#toc">সূচিপত্র</a><a href="#guide">মসলা গাইড</a><a href="#hacks">হ্যাকস ও কাটাকুটি</a><a href="#ing">উপকরণ দিয়ে খুঁজুন</a><a href="#fridge">ঘরে যা আছে</a><a href="#fav">প্রিয় রেসিপি</a><button id="moreAa">পড়ার সেটিং ও থিম</button>
 </div></div>
 <div class="ovl" id="rset" role="dialog" aria-modal="true" aria-label="সেটিং"><div class="ovlbox">
   <div class="ovlh"><b>সেটিং</b><button class="xbtn" id="rsetX" aria-label="বন্ধ">✕</button></div>
+  <section class="sgrp" id="langGrp"><div class="sgh">🌐 ভাষা ও মাপ <span class="lgx" data-nt lang="en">Language</span></div>
+  <div class="srow"><span>ভাষা</span><div class="seg" id="langSeg" data-nt><button data-lang="bn">বাংলা</button><button data-lang="en" lang="en">English</button></div></div>
+  <div class="srow col"><span>মাপের একক</span><div class="seg" id="unitSeg"><button data-unit="us">কাপ, পাউন্ড, °F</button><button data-unit="m">গ্রাম, মিলি, °C</button></div></div>
+  </section>
   <section class="sgrp" id="satGrp"><div class="sgh">🪷 রান্নার সংস্করণ</div>
   <div class="srow col"><div class="seg" id="satSeg"><button data-sat="0">সাধারণ</button><button data-sat="1">সাত্ত্বিক</button></div><p class="satn" id="satN"></p></div>
   </section>
@@ -579,7 +590,7 @@ details.hg dl{margin:0 0 10px}details.hg dt{font-weight:700;margin-top:10px;colo
 <style id="skins">
 /* ===== থিম (How Active Satellites Work deck থেকে) + কিন্ডল-ধাঁচের পড়া ===== */
 html[data-skin]{--dk:#BAC3D0;--lt:#FFFFFF;--raise:9px 9px 20px var(--dk),-9px -9px 20px var(--lt);--raise-s:4px 4px 10px var(--dk),-4px -4px 10px var(--lt);--inset:inset 4px 4px 9px var(--dk),inset -4px -4px 9px var(--lt);--inset-s:inset 2px 2px 5px var(--dk),inset -2px -2px 5px var(--lt);--bd:0 solid transparent;--rad:22px;--blur:none;--tint-tip:var(--card);--tint-err:var(--card);--tint-buy:var(--card);--tint-grain:var(--card)}
-html[data-skin=soft]{color-scheme:light;--bg:#E7EBF0;--card:#E7EBF0;--ink:#1B1F2A;--mute:#5E6778;--line:#D3D9E2;--red:#E21833;--red2:#C8102E;--tur:#F0B400;--leaf:#1F8F4E;--soft:#E7EBF0;--dk:#BAC3D0;--lt:#FFFFFF}
+html[data-skin=soft]{color-scheme:light;--bg:#E7EBF0;--card:#E7EBF0;--ink:#1B1F2A;--mute:#566070;--line:#D3D9E2;--red:#C8102E;--red2:#AE0C26;--tur:#F0B400;--leaf:#1F8F4E;--soft:#E7EBF0;--dk:#BAC3D0;--lt:#FFFFFF}
 html[data-skin=night]{color-scheme:dark;--bg:#1D2027;--card:#1D2027;--ink:#E9ECF2;--mute:#9AA3B2;--line:#2E333D;--red:#FF4D5E;--red2:#FF6B78;--tur:#FFC93D;--leaf:#4CC27E;--soft:#1D2027;--dk:#121419;--lt:#2A2F39}
 html[data-skin=paper]{color-scheme:light;--bg:#F5EFE2;--card:#FBF8F1;--ink:#2B2620;--mute:#6B6153;--line:#E3D9C6;--red:#A6192E;--red2:#A6192E;--tur:#C99400;--leaf:#2E6B30;--soft:#F1E9D8;--raise:none;--raise-s:none;--inset:none;--inset-s:none;--bd:1px solid var(--line);--rad:10px;--tint-tip:#FFF8E4;--tint-err:#FBEDE9;--tint-buy:#EEF2F6;--tint-grain:#FFF6DC}
 html[data-skin=puthi]{color-scheme:light;--bg:#EFE2C4;--card:#FBF3E1;--ink:#2B1C10;--mute:#6E5A40;--line:#D8C39C;--red:#9B2226;--red2:#7E1A1D;--tur:#B0841F;--leaf:#2D6A4F;--soft:#F3E7CC;--raise:none;--raise-s:none;--inset:none;--inset-s:none;--bd:1px solid var(--line);--rad:14px;--tint-tip:#FFF6DD;--tint-err:#F8E4DA;--tint-buy:#F1EAD8;--tint-grain:#FFF3D2}
@@ -593,8 +604,26 @@ html[data-skin=puthi] .top .nav a.on{background:rgba(225,181,74,.14)!important}
 html[data-skin=puthi] .card,html[data-skin=puthi] .box{box-shadow:0 1px 0 #fff inset,0 6px 18px rgba(90,50,20,.10)}
 html[data-skin=raat] body{background:radial-gradient(1200px 700px at 50% 0%,#1E1828,#0C0A12) fixed}
 html[data-skin=raat] .card .pic{filter:brightness(.92)}
-html[data-skin=glass]{color-scheme:light;--bg:#FBFBFD;--card:rgba(255,255,255,.62);--ink:#1D1D1F;--mute:#6E6E73;--line:rgba(0,0,0,.08);--red:#E21833;--red2:#D0102A;--tur:#F0A800;--leaf:#1F8F4E;--soft:rgba(118,118,128,.08);--raise:0 0 0 .5px rgba(0,0,0,.07),0 1px 2px rgba(0,0,0,.04),0 14px 36px rgba(17,24,39,.07);--raise-s:0 0 0 .5px rgba(0,0,0,.08),0 3px 8px rgba(0,0,0,.08);--inset:none;--inset-s:none;--bd:1px solid rgba(255,255,255,.95);--rad:24px;--blur:blur(30px) saturate(180%)}
-html[data-skin=clay]{color-scheme:light;--bg:#ECEAFF;--card:#F7F6FF;--ink:#2B2850;--mute:#6A6794;--line:#DAD6FA;--red:#6C5CE7;--red2:#5A4AD6;--tur:#FF7A59;--leaf:#1F9D72;--soft:#E4E1FF;--dk:rgba(108,92,231,.22);--lt:#FFFFFF;--raise:16px 18px 36px rgba(108,92,231,.20),inset -8px -10px 18px rgba(108,92,231,.12),inset 8px 8px 16px rgba(255,255,255,.95);--raise-s:6px 6px 14px rgba(108,92,231,.22),inset -3px -3px 6px rgba(108,92,231,.12);--inset:inset 6px 6px 12px rgba(108,92,231,.18),inset -6px -6px 12px rgba(255,255,255,.9);--inset-s:inset 3px 3px 6px rgba(108,92,231,.18),inset -3px -3px 6px rgba(255,255,255,.9);--rad:30px}
+html[data-skin=glass]{color-scheme:light;--bg:#FBFBFD;--card:rgba(255,255,255,.62);--ink:#1D1D1F;--mute:#66666B;--line:rgba(0,0,0,.08);--red:#D0102A;--red2:#B80D24;--tur:#F0A800;--leaf:#1F8F4E;--soft:rgba(118,118,128,.08);--raise:0 0 0 .5px rgba(0,0,0,.07),0 1px 2px rgba(0,0,0,.04),0 14px 36px rgba(17,24,39,.07);--raise-s:0 0 0 .5px rgba(0,0,0,.08),0 3px 8px rgba(0,0,0,.08);--inset:none;--inset-s:none;--bd:1px solid rgba(255,255,255,.95);--rad:24px;--blur:blur(30px) saturate(180%)}
+html[data-skin=clay]{color-scheme:light;--bg:#ECEAFF;--card:#F7F6FF;--ink:#2B2850;--mute:#5B5886;--line:#DAD6FA;--red:#5B4BD6;--red2:#4C3DC2;--tur:#FF7A59;--leaf:#1F9D72;--soft:#E4E1FF;--dk:rgba(108,92,231,.22);--lt:#FFFFFF;--raise:16px 18px 36px rgba(108,92,231,.20),inset -8px -10px 18px rgba(108,92,231,.12),inset 8px 8px 16px rgba(255,255,255,.95);--raise-s:6px 6px 14px rgba(108,92,231,.22),inset -3px -3px 6px rgba(108,92,231,.12);--inset:inset 6px 6px 12px rgba(108,92,231,.18),inset -6px -6px 12px rgba(255,255,255,.9);--inset-s:inset 3px 3px 6px rgba(108,92,231,.18),inset -3px -3px 6px rgba(255,255,255,.9);--rad:30px}
+html[data-skin=night] .btn:not(.alt),html[data-skin=raat] .btn:not(.alt){color:#1d0f12}
+/* সব পাতার শিরোনাম একই মাপে, একই দূরত্বে */
+html[data-skin] .lead,html[data-skin] .gv .lead,html[data-skin] .bp .lead,html[data-skin] .ff .lead,html[data-skin] .bz .lead,html[data-skin] .pl .lead,html[data-skin] .hk .lead{padding:18px 0 10px}
+html[data-skin] .lead h1,html[data-skin] .toc h1{font-size:clamp(26px,4.4vw,38px);line-height:1.25}
+@media(max-width:700px){html[data-skin] .lead p{font-size:15.5px;line-height:1.6}}
+/* ছাঁকনির সারি পর্দার ভেতরেই থাকে */
+#home .bar #filt{margin-left:0;margin-right:0}
+@media(max-width:760px){html[data-skin] #rv .rhead .pic{max-width:min(370px,100%)!important;width:100%!important}}
+html[data-skin=raat] #rv .spice button.on{color:#1d0f12}
+.rtt .ren,.rtt .ren span{white-space:normal!important;overflow-wrap:anywhere}
+body.favv #filt{display:none!important}
+#home:focus{outline:0}
+.grid>.empty,#grid>.empty{grid-column:1/-1}.empty b{color:var(--ink);font-size:18px}.eqs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px}.eqs button:not(.btn){border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 16px;min-height:40px;font-weight:600}
+.story{--sa:color-mix(in srgb,var(--tur) 45%,var(--ink))}
+html[data-skin=soft],html[data-skin=glass],html[data-skin=clay]{--leaf:#14713A}
+html[data-skin=night] .vtabs button.on,html[data-skin=night] .vtabs button.on *,html[data-skin=raat] .vtabs button.on,html[data-skin=raat] .vtabs button.on *{color:#1d0f12}
+.vtabs button.on small{color:#fff}
+.skip{position:fixed;left:8px;top:-60px;z-index:200;background:var(--card);color:var(--ink);border:2px solid var(--red);border-radius:12px;padding:10px 16px;font-weight:700}.skip:focus{top:8px}
 html[data-skin=clay] body{background:linear-gradient(160deg,#EFEDFF 0%,#E8E6FF 55%,#FFE9E2 100%) fixed}
 html[data-skin=glass] body{background:#FBFBFD}
 html[data-skin=glass] body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(40vw 40vw at 8% 0%,#CFE0FF,transparent 66%),radial-gradient(38vw 38vw at 96% 8%,#EADFFF,transparent 66%),radial-gradient(44vw 44vw at 50% 105%,#D7F3EC,transparent 66%),radial-gradient(30vw 30vw at 0% 95%,#FFF1D6,transparent 66%);opacity:.7;filter:blur(20px)}
@@ -728,7 +757,7 @@ html[data-skin=paper] .seg button.on,html[data-skin=puthi] .seg button.on,html[d
 #rv{line-height:var(--rlh,1.65)}
 body.book #rv .wrap{max-width:780px}
 body.book #rv .cols{grid-template-columns:1fr!important}
-body.book #rv .rhead .wrap{grid-template-columns:1fr!important}
+body.book #rv .rhead .wrap{grid-template-columns:minmax(0,1fr)!important}
 body.book #rv .rhead .pic{max-width:260px;margin:0 auto}
 /* পাতা ওল্টানো */
 @keyframes turnInR{from{opacity:0;transform:translateX(60px) rotateY(-8deg)}to{opacity:1;transform:none}}
@@ -950,7 +979,7 @@ body{overflow-x:hidden}
 .tabbar .tb-home svg{width:24px;height:24px}
 /* নিচের আগের/পরের: ছোট হালকা লেখা, নোটের উপরে */
 .pnb{display:flex;justify-content:space-between;align-items:center;margin:14px 0 6px!important}
-.pnb .pt{display:inline-flex;align-items:center;gap:2px;color:var(--mute);text-decoration:none;font-size:14px;opacity:.8;padding:6px 4px}
+.pnb .pt{display:inline-flex;align-items:center;gap:2px;color:var(--mute);text-decoration:none;font-size:14px;padding:6px 4px}
 .pnb .pt svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .pnb .pt:hover,.pnb .pt:focus-visible{color:var(--red);opacity:1}
 @media(max-width:700px){.pnb{margin-bottom:6px!important}#rv .note-box{margin-bottom:90px}}
@@ -1080,7 +1109,7 @@ i.fz{background:#6aa8d8}i.fr{background:#2a5a8a}
 .tabbar .tb-back{transition:opacity .2s}
 body:not(.canback) .tabbar .tb-back{opacity:.3;pointer-events:none}
 /* ---------- হ্যাকস পাতা ---------- */
-.ghh small{font-weight:400;opacity:.7}
+.ghh small{font-weight:400}
 .hkrow{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 12px;margin:0 -2px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
 .hkrow::-webkit-scrollbar{display:none}
 .hkrow .acard{flex:0 0 78%;max-width:300px;scroll-snap-align:start}
@@ -1208,8 +1237,8 @@ details.chap>summary .tocbar{position:absolute;left:14px;right:14px;bottom:7px;m
 .ghc:active{background:var(--card)}
 /* ঘনত্বের ভাসমান জানালা: টেনে সরানো ও বড়-ছোট করা যায় */
 .ghw{position:fixed;left:50%;bottom:calc(var(--tbh,64px) + 16px);transform:translateX(-50%);width:min(94vw,560px);min-width:200px;max-width:98vw;max-height:80vh;overflow:hidden;display:flex;flex-direction:column;z-index:70;background:var(--card,#fffdf7);color:var(--ink);border:var(--bd,1px solid rgba(0,0,0,.1));border-radius:10px;box-shadow:0 14px 36px rgba(0,0,0,.28);font-size:13.5px;line-height:1.55}
-.ghh{flex:0 0 auto;margin:0!important;display:flex;align-items:center;gap:8px;padding:5px 6px 5px 12px;cursor:move;touch-action:none;user-select:none;-webkit-user-select:none;border-bottom:1px solid rgba(127,127,127,.18)}
-.ghh b{flex:1;font-size:14px;color:var(--red);line-height:1.35}
+#ghw .ghh{flex:0 0 auto;margin:0!important;display:flex;align-items:center;gap:8px;padding:5px 6px 5px 12px;cursor:move;touch-action:none;user-select:none;-webkit-user-select:none;border-bottom:1px solid rgba(127,127,127,.18)}
+#ghw .ghh b{flex:1;font-size:14px;color:var(--red);line-height:1.35}
 .ghx{flex:0 0 auto;padding:0;margin:0;width:26px;height:26px;border-radius:50%;border:0;background:rgba(127,127,127,.14);color:var(--ink);font-size:19px;line-height:1;cursor:pointer;display:grid;place-items:center}
 .ghx:hover{background:rgba(127,127,127,.25)}
 .ghb{flex:1 1 auto;min-height:0;overflow:auto;padding:6px 12px 8px}.ghb p{margin:0 0 4px}.ghb small{display:block;opacity:.72;font-size:12px}
@@ -1246,7 +1275,7 @@ details.chap>summary .tocbar{position:absolute;left:14px;right:14px;bottom:7px;m
 @media (pointer:fine){.ghe[data-d=s],.ghe[data-d=sw],.ghe.ghr[data-d=se]{height:14px}.ghe[data-d=e],.ghe[data-d=w]{width:12px}.ghe.ghr[data-d=se],.ghe[data-d=sw]{width:16px;height:16px}}
 .ghb{padding-right:16px}
 .ghw{transition:opacity .5s ease}.ghw.fade{opacity:0}
-.ghh{touch-action:none}
+#ghw .ghh{touch-action:none}
 .gwe{position:absolute;z-index:3;touch-action:none;background:transparent}
 .gwe-n{top:0;left:22px;right:22px;height:10px;cursor:ns-resize}
 .gwe-s{bottom:0;left:22px;right:22px;height:22px;cursor:ns-resize}
@@ -1330,5 +1359,5 @@ img.art:not([src]),img.sti:not([src]){content:url("data:image/svg+xml,%3Csvg xml
 .pc .pp img.art{height:92%;width:auto;aspect-ratio:32/23}
 html.weak .steam,html.weak .steam .stm{animation:none!important}html.weak *{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 </style>
-<script>!function(){var t=window,e=document,n=e.documentElement,r="",c=!!e.getElementById("d-cs"),o={},i=c?t.inflateR:0;try{r=localStorage.getItem("bdck-satt")||""}catch(t){}if(!r){var a=/bdsatt=(\d)/.exec(String(t.name||""));a&&(r=a[1])}c&&[].slice.call(e.querySelectorAll('script[id^="d-"]')).forEach(function(t){o[t.id.slice(2)]=t.textContent,t.remove()});var s,l=e.body.innerHTML.replace(/<script[\s\S]*?<\/script>/g,""),u=function(t){return[].map.call(t.attributes,function(t){return[t.name,t.value]})},f=u(n),d=u(e.body),h=[].slice.call(e.head.childNodes),m=e.title,p=[],v=0;function E(t,n){var r=e.createElement("script");r.type="text/plain",r.id=t,r.textContent=n,e.body.appendChild(r)}function y(t){var n=e.createElement("script");n.textContent=t,e.body.appendChild(n),n.remove()}function b(t){var e=t.indexOf("\n"),n=t.slice(0,e).split(","),r=[],c=e+1;return n.forEach(function(e){r.push(t.substr(c,+e)),c+=+e}),r}function _(){var n,a,s,l=t.SATT="1"===r;if(l&&(a=function(t){return e.querySelector(t)},(s=a("#halSeg"))&&(s=s.closest(".srow"))&&(n=s.closest(".sgrp"),s.remove(),n&&(n=n.querySelector(".sgh"))&&[].forEach.call(n.childNodes,function(t){3===t.nodeType&&t.data.trim()&&(t.data=t.data.replace(/🕌?\s*খাদ্যাভ্যাস ও অ্যালার্জি/,"🌾 অ্যালার্জি"))})),(n=a("h1.sr"))&&(n.textContent="সাত্ত্বিক নিরামিষ রান্না, ধাপে ধাপে"),(n=a(".logo"))&&n.insertAdjacentHTML("beforeend",'<span class="lsat">🪷 সাত্ত্বিক</span>')),!c){t.RECIPES_URL=l?"recipes-s.min.js":"recipes.min.js";var u=e.createElement("script");return u.src=l?"core-s.min.js":"core.min.js",u.onerror=function(){l&&(r="0",g())},void e.body.appendChild(u)}if(E("rz",l?o.rzs:o.rz),l){for(var f=o.tho.split("|").map(function(t){return t.split(",")}),d={},h={},m=0;null!=o["th"+m];m++)b(o["th"+m]).forEach(function(t,e){d[f[0][64*m+e]]=t});b(o.shx).forEach(function(t,e){h[f[2][e]]=t});for(var p=0;64*p<f[1].length;p++){var _=f[1].slice(64*p,64*p+64).map(function(t){return h[t]||d[t]||""});E("th"+p,_.map(function(t){return t.length}).join(",")+"\n"+_.join(""))}if(!t.__cs){for(var x=atob(o.cs),C=new Uint8Array(x.length),T=0;T<x.length;T++)C[T]=x.charCodeAt(T);t.__cs=new TextDecoder("utf-8").decode(i(C))}y(t.__cs)}else{for(var S=0;null!=o["th"+S];S++)E("th"+S,o["th"+S]);v&&y(t.__cm)}}function g(){var r=e.getElementById("cm");r&&(t.__cm=r.textContent),v++,p.splice(0).forEach(function(t){t[0].removeEventListener(t[1],t[2],t[3])}),Object.keys(t).forEach(function(e){if(s.indexOf(e)<0&&!/^(__c[ms]$|__frame|claude)/i.test(e)){try{delete t[e]}catch(t){}if(e in t)try{t[e]=void 0}catch(t){}}}),[].slice.call(e.head.childNodes).forEach(function(t){h.indexOf(t)<0&&t.remove()}),[[n,f],[e.body,d]].forEach(function(t){u(t[0]).forEach(function(e){t[0].removeAttribute(e[0])}),t[1].forEach(function(e){t[0].setAttribute(e[0],e[1])})}),e.body.innerHTML=l,e.title=m,t.scrollTo(0,0),t.__re=1,t.TH=t.SH=function(){};var c=e.getElementById("listCount");c&&(c.textContent="খুলছে…"),_()}[t,e,n,e.body].forEach(function(t){var e=t.addEventListener;t.addEventListener=function(n,r,c){return p.push([t,n,r,c]),e.call(t,n,r,c)}}),t.__bdk=function(e){var n=v,r=function(t){return"function"!=typeof t?t:function(){if(n===v)return t.apply(this,arguments)}};e(function(t,e,n){return setTimeout(r(t),e,n)},function(t,e){var r=setInterval(function(){n===v?t():clearInterval(r)},e);return r},function(t){return requestAnimationFrame(r(t))},t.addEventListener)},t.sattGo=function(t){r=t?"1":"0",g()},t.SATT=!1,s=Object.keys(t),_()}();</script></body>
+<script>!function(){var t=window,e=document,n=e.documentElement,r="",c=!!e.getElementById("d-cs"),o={},i=c?t.inflateR:0;try{r=localStorage.getItem("bdck-satt")||""}catch(t){}if(!r){var a=/bdsatt=(\d)/.exec(String(t.name||""));a&&(r=a[1])}c&&[].slice.call(e.querySelectorAll('script[id^="d-"]')).forEach(function(t){o[t.id.slice(2)]=t.textContent,t.remove()});var l,s=e.body.innerHTML.replace(/<script[\s\S]*?<\/script>/g,""),u=function(t){return[].map.call(t.attributes,function(t){return[t.name,t.value]})},f=u(n),d=u(e.body),h=[].slice.call(e.head.childNodes),m=e.title,p=[],v=0;function y(t,n){var r=e.createElement("script");r.type="text/plain",r.id=t,r.textContent=n,e.body.appendChild(r)}function E(t){var n=e.createElement("script");n.textContent=t,e.body.appendChild(n),n.remove()}function b(t){var e=t.indexOf("\n"),n=t.slice(0,e).split(","),r=[],c=e+1;return n.forEach(function(e){r.push(t.substr(c,+e)),c+=+e}),r}function _(){var n,a,l,s=t.SATT="1"===r;if(s&&(a=function(t){return e.querySelector(t)},(l=a("#halSeg"))&&(l=l.closest(".srow"))&&(n=l.closest(".sgrp"),l.remove(),n&&(n=n.querySelector(".sgh"))&&[].forEach.call(n.childNodes,function(t){3===t.nodeType&&t.data.trim()&&(t.data=t.data.replace(/🕌?\s*খাদ্যাভ্যাস ও অ্যালার্জি/,"🌾 অ্যালার্জি"))})),(n=a("h1.sr"))&&(n.textContent="সাত্ত্বিক নিরামিষ রান্না, ধাপে ধাপে"),(n=a(".logo"))&&n.insertAdjacentHTML("beforeend",'<span class="lsat">🪷 সাত্ত্বিক</span>')),!c){t.RECIPES_URL=s?"recipes-s.min.js":"recipes.min.js";var u=e.createElement("script");return u.src=s?"core-s.min.js":"core.min.js",u.onerror=function(){s&&(r="0",g())},void e.body.appendChild(u)}if(y("rz",s?o.rzs:o.rz),s){for(var f=o.tho.split("|").map(function(t){return t.split(",")}),d={},h={},m=0;null!=o["th"+m];m++)b(o["th"+m]).forEach(function(t,e){d[f[0][64*m+e]]=t});b(o.shx).forEach(function(t,e){h[f[2][e]]=t});for(var p=0;64*p<f[1].length;p++){var _=f[1].slice(64*p,64*p+64).map(function(t){return h[t]||d[t]||""});y("th"+p,_.map(function(t){return t.length}).join(",")+"\n"+_.join(""))}if(!t.__cs){for(var x=atob(o.cs),C=new Uint8Array(x.length),T=0;T<x.length;T++)C[T]=x.charCodeAt(T);t.__cs=new TextDecoder("utf-8").decode(i(C))}E(t.__cs)}else{for(var S=0;null!=o["th"+S];S++)y("th"+S,o["th"+S]);v&&E(t.__cm)}}function g(){var r=e.getElementById("cm");r&&(t.__cm=r.textContent),v++;try{t.I18.kill()}catch(t){}p.splice(0).forEach(function(t){t[0].removeEventListener(t[1],t[2],t[3])}),Object.keys(t).forEach(function(e){if(l.indexOf(e)<0&&!/^(__c[ms]$|__frame|claude)/i.test(e)){try{delete t[e]}catch(t){}if(e in t)try{t[e]=void 0}catch(t){}}}),[].slice.call(e.head.childNodes).forEach(function(t){h.indexOf(t)<0&&t.remove()}),[[n,f],[e.body,d]].forEach(function(t){u(t[0]).forEach(function(e){t[0].removeAttribute(e[0])}),t[1].forEach(function(e){t[0].setAttribute(e[0],e[1])})}),e.body.innerHTML=s,e.title=m,t.scrollTo(0,0),t.__re=1,t.TH=t.SH=function(){};var c=e.getElementById("listCount");c&&(c.textContent="খুলছে…"),_()}[t,e,n,e.body].forEach(function(t){var e=t.addEventListener;t.addEventListener=function(n,r,c){return p.push([t,n,r,c]),e.call(t,n,r,c)}}),t.__bdk=function(e){var n=v,r=function(t){return"function"!=typeof t?t:function(){if(n===v)return t.apply(this,arguments)}};e(function(t,e,n){return setTimeout(r(t),e,n)},function(t,e){var r=setInterval(function(){n===v?t():clearInterval(r)},e);return r},function(t){return requestAnimationFrame(r(t))},t.addEventListener)},t.sattGo=function(t){r=t?"1":"0",g()},t.SATT=!1,l=Object.keys(t),_()}();</script></body>
 </html>

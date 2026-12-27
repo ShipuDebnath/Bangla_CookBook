@@ -9,7 +9,8 @@
 - দেশি ভাত, মাছ, মাংস, ভর্তা, শাক, পিঠা ও মিষ্টি, সঙ্গে বিদেশি রান্না
 - সাত্ত্বিক সংস্করণ: সেটিং থেকে চালু করলে পেঁয়াজ, রসুন, মাছ, মাংস আর ডিম ছাড়া ৪০৭টা রেসিপি
 - একাদশী আর ভোগ-প্রসাদের আলাদা বিভাগ
-- নাম, উপকরণ বা নম্বর দিয়ে খোঁজা
+- নাম, উপকরণ বা নম্বর দিয়ে খোঁজা; বানান একটু ভুল হলে বা বাংলিশে লিখলেও চলে
+- বাংলা ও ইংরেজি ভাষা, আর কাপ-আউন্স বা গ্রাম-লিটার মাপ (সেটিং থেকে)
 - এক রেসিপির একাধিক ধরন, যেমন ঘরোয়া ও সহজ
 - মানুষ অনুযায়ী উপকরণের হিসাব, ফিল্টার, প্রিয় ও বাজারের তালিকা
 - হালাল, ধর্মীয় ও অ্যালার্জি ফিল্টার
@@ -21,10 +22,11 @@
 | `index.html` | মূল পাতা |
 | `core.min.js`, `core-s.min.js` | অ্যাপ ও ছবি আঁকার কোড (সাধারণ ও সাত্ত্বিক) |
 | `recipes.min.js`, `recipes-s.min.js` | রেসিপি ও গল্প |
+| `en.min.js` | ইংরেজি অনুবাদ |
 | `th0.js` থেকে `th13.js`, `sh0.js` থেকে `sh6.js` | খাবারের তৈরি ছবি |
 
 নিজের কম্পিউটারে চালাতে সব ফাইল এক ফোল্ডারে রেখে `index.html` খুলুন।
 
 ---
 
-Heshel ("kitchen" in old Bengali) is a Bengali cookbook web app with 867 recipes, by Shipu Debnath. Plain HTML, CSS and JavaScript.
+Heshel ("kitchen" in old Bengali) is a Bengali cookbook web app with 867 recipes, by Shipu Debnath. The full app is also in English: https://shipudebnath.github.io/Heshel/?lang=en or switch in Settings. Plain HTML, CSS and JavaScript.
